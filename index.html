@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karsa Roastery — Kopi Nusantara & Panduan Seduh</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23211b17'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23f7f3ec' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Karsa Roastery adalah penyangrai kopi spesialti asal Bandung yang menghadirkan biji single-origin Nusantara, kalkulator & timer seduh interaktif, serta pengiriman segar mingguan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandLogo" aria-label="Karsa Roastery Beranda">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-text">
+          <span class="brand-name">Karsa Roastery</span>
+          <span class="brand-sub">Bandung · Sejak 2021</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <a href="#katalog">Katalog</a>
+        <a href="#seduh">Timer Seduh</a>
+        <a href="#cerita">Cerita Kebun</a>
+        <a href="#langganan">Langganan</a>
+        <a href="#lokasi">Kedai</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-toggle" id="cartToggleBtn" type="button" aria-label="Buka tas belanja">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-label">Tas</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#katalog">Katalog Biji Kopi</a>
+        <a href="#seduh">Kalkulator &amp; Timer Seduh</a>
+        <a href="#cerita">Cerita Kebun</a>
+        <a href="#langganan">Langganan Mingguan</a>
+        <a href="#lokasi">Kedai &amp; Kontak</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Single-Origin Nusantara · Small Batch</p>
+          <h1>Biji kopi pilihan, disangrai hangat tiap Selasa di Bandung.</h1>
+          <p class="hero-lead">
+            Kami bekerja langsung bersama petani di Aceh Gayo, Toraja, Flores, dan Kintamani—menjaga karakter rasa alami dari kebun sampai ke cangkir pagi Anda.
+          </p>
+          <div class="hero-cta">
+            <a href="#katalog" class="btn btn-primary" id="heroShopBtn">Jelajahi Biji Kopi</a>
+            <a href="#seduh" class="btn btn-secondary" id="heroTimerBtn">Coba Timer Seduh</a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div>
+              <dt>Asal Kebun</dt>
+              <dd>6 Lot Aktif</dd>
+            </div>
+            <div>
+              <dt>Jadwal Sangrai</dt>
+              <dd>Selasa &amp; Jumat</dd>
+            </div>
+            <div>
+              <dt>Gratis Ongkir</dt>
+              <dd>Min. Rp250.000</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-media">
+          <img src="assets/hero.jpg" alt="Seduhan manual V60 kopi Karsa Roastery di atas meja batu travertine" width="1200" height="900" />
+          <figcaption>
+            <span>V60 Pour-Over · Gayo Highland Washed</span>
+            <span class="mono">93°C · 1:16</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Katalog Biji Kopi -->
+    <section class="section" id="katalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Katalog Sangrai Segar</p>
+            <h2>Koleksi Musim Ini</h2>
+          </div>
+          <p class="section-desc">
+            Pilih profil rasa favorit dan jenis gilingan sesuai alat seduh di rumah. Semua kemasan berisi 200 gram dengan katup satu arah.
+          </p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="Filter kategori kopi">
+            <button class="filter-tab is-active" type="button" data-filter="semua" role="tab" aria-selected="true" id="filterSemua">Semua (6)</button>
+            <button class="filter-tab" type="button" data-filter="filter" role="tab" aria-selected="false" id="filterFilter">Filter / V60</button>
+            <button class="filter-tab" type="button" data-filter="espresso" role="tab" aria-selected="false" id="filterEspresso">Espresso</button>
+            <button class="filter-tab" type="button" data-filter="signature" role="tab" aria-selected="false" id="filterSignature">House Blend</button>
+          </div>
+
+          <label class="search-field" for="catalogSearch">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="catalogSearch" placeholder="Cari asal atau catatan rasa..." autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="product-grid" id="productGrid" aria-live="polite">
+          <!-- Diisi oleh app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Kalkulator & Timer Seduh Interaktif -->
+    <section class="section section-tinted" id="seduh">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Alat Bantu Barista</p>
+            <h2>Kalkulator &amp; Timer Seduh</h2>
+          </div>
+          <p class="section-desc">
+            Atur metode dan dosis kopi untuk mendapatkan rasio air, suhu, ukuran gilingan, serta panduan waktu tuang secara langsung.
+          </p>
+        </div>
+
+        <div class="brew-layout">
+          <div class="brew-controls">
+            <div class="control-block">
+              <span class="control-label">Metode Seduh</span>
+              <div class="method-grid" role="group" aria-label="Pilih metode seduh">
+                <button class="method-btn is-active" type="button" data-method="v60" id="methodV60">
+                  <strong>V60</strong>
+                  <span>1:16 · 2:45</span>
+                </button>
+                <button class="method-btn" type="button" data-method="frenchpress" id="methodFrench">
+                  <strong>French Press</strong>
+                  <span>1:15 · 4:00</span>
+                </button>
+                <button class="method-btn" type="button" data-method="aeropress" id="methodAero">
+                  <strong>AeroPress</strong>
+                  <span>1:14 · 2:00</span>
+                </button>
+                <button class="method-btn" type="button" data-method="espresso" id="methodEspresso">
+                  <strong>Espresso</strong>
+                  <span>1:2 · 0:28</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="slider-head">
+                <label for="doseInput" class="control-label">Dosis Kopi</label>
+                <span class="mono slider-value"><span id="doseDisplay">15</span> g</span>
+              </div>
+              <input type="range" id="doseInput" min="10" max="40" step="1" value="15" />
+              <div class="slider-scale mono">
+                <span>10 g</span>
+                <span>25 g</span>
+                <span>40 g</span>
+              </div>
+            </div>
+
+            <div class="brew-specs">
+              <div class="spec-item">
+                <span>Air Panas</span>
+                <strong class="mono" id="specWater">240 ml</strong>
+              </div>
+              <div class="spec-item">
+                <span>Suhu Air</span>
+                <strong class="mono" id="specTemp">93°C</strong>
+              </div>
+              <div class="spec-item">
+                <span>Gilingan</span>
+                <strong id="specGrind">Sedang-Halus</strong>
+              </div>
+              <div class="spec-item">
+                <span>Rasio</span>
+                <strong class="mono" id="specRatio">1 : 16</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="brew-timer-panel">
+            <div class="timer-top">
+              <div>
+                <span class="timer-phase-label" id="timerPhaseLabel">Siap menyeduh</span>
+                <div class="timer-clock mono" id="timerClock">00:00</div>
+              </div>
+              <div class="timer-target mono">
+                Target <span id="timerTotal">02:45</span>
+              </div>
+            </div>
+
+            <div class="timer-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="timerProgressBar">
+              <div class="timer-progress-fill" id="timerProgressFill"></div>
+            </div>
+
+            <div class="timer-actions">
+              <button class="btn btn-primary" type="button" id="timerStartBtn">Mulai Timer</button>
+              <button class="btn btn-secondary" type="button" id="timerResetBtn">Reset</button>
+            </div>
+
+            <ol class="pour-steps" id="pourSteps">
+              <!-- Diisi oleh app.js -->
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cerita Kebun & Proses -->
+    <section class="section" id="cerita">
+      <div class="container story-grid">
+        <div class="story-media-stack">
+          <figure class="story-figure-main">
+            <img src="assets/roast.jpg" alt="Biji kopi sangrai medium di atas wadah keramik dan kayu oak" width="1200" height="900" />
+          </figure>
+          <figure class="story-figure-secondary">
+            <img src="assets/bags.jpg" alt="Kemasan kopi kraft matte Karsa Roastery bersama cangkir espresso keramik" width="1200" height="900" />
+          </figure>
+        </div>
+
+        <div class="story-copy">
+          <p class="eyebrow">Dari Kebun ke Cangkir</p>
+          <h2>Transparan di asal, presisi di profil sangrai.</h2>
+          <p>
+            Setiap lot yang masuk ke ruang sangrai kami di Jalan Citarum memiliki catatan panen lengkap: ketinggian kebun, varietas, proses pascapanen, hingga tanggal sangrai yang dicetak langsung di kemasan.
+          </p>
+          <p>
+            Kami memanggang dalam batch kecil 6 kilogram agar profil rasa buah, bunga, maupun cokelat gelap dari masing-masing pulau tetap jujur dan bersih—baik diseduh manual maupun espresso harian.
+          </p>
+
+          <ul class="story-list">
+            <li>
+              <strong>Kemitraan Langsung</strong>
+              <span>Pembelian biji di atas harga pasar bersama 4 kelompok tani di Sumatra, Sulawesi, Flores, dan Bali.</span>
+            </li>
+            <li>
+              <strong>Sangrai Segar Terjadwal</strong>
+              <span>Pesanan masuk sebelum pukul 14.00 ikut gelombang pengiriman berikutnya maksimal 48 jam setelah sangrai.</span>
+            </li>
+            <li>
+              <strong>Kemasan Ramah Lingkungan</strong>
+              <span>Pouch kertas kraft dapat didaur ulang dengan katup pelepas gas CO2 tanpa lapisan aluminium berlebih.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Langganan Mingguan -->
+    <section class="section section-tinted" id="langganan">
+      <div class="container sub-grid">
+        <div class="sub-copy">
+          <p class="eyebrow">Langganan Kopi</p>
+          <h2>Stok pagi selalu siap tanpa perlu ingat memesan ulang.</h2>
+          <p>
+            Pilih frekuensi pengiriman dan profil rasa kesukaanmu. Kamu bebas menjeda atau mengganti jenis gilingan kapan saja.
+          </p>
+          <div class="sub-plans">
+            <article class="sub-plan">
+              <div class="sub-plan-head">
+                <h3>Rutin Mingguan</h3>
+                <span class="mono">Rp98.000 / kirim</span>
+              </div>
+              <p>1 × 200 g single-origin berganti setiap pekan. Cocok untuk penikmat 1–2 cangkir per hari.</p>
+            </article>
+            <article class="sub-plan">
+              <div class="sub-plan-head">
+                <h3>Dapur &amp; Kantor</h3>
+                <span class="mono">Rp365.000 / kirim</span>
+              </div>
+              <p>1 kg Karsa Espresso Blend atau Filter Selection. Gratis ongkir ke seluruh Pulau Jawa &amp; Bali.</p>
+            </article>
+          </div>
+        </div>
+
+        <form class="sub-form" id="subscriptionForm" novalidate>
+          <h3>Daftar Langganan (Demo)</h3>
+          <p class="form-note">Formulir ini menyimpan simulasi permintaan di browser Anda tanpa transaksi nyata.</p>
+
+          <div class="field">
+            <label for="subName">Nama Lengkap</label>
+            <input type="text" id="subName" name="name" placeholder="Contoh: Nadia Pratama" required />
+          </div>
+
+          <div class="field">
+            <label for="subEmail">Email</label>
+            <input type="email" id="subEmail" name="email" placeholder="nadia@contoh.id" required />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="subPackage">Paket</label>
+              <select id="subPackage" name="package">
+                <option value="Rutin Mingguan (200 g)">Rutin Mingguan — 200 g</option>
+                <option value="Dua Mingguan (400 g)">Dua Mingguan — 400 g</option>
+                <option value="Dapur & Kantor (1 kg)">Dapur &amp; Kantor — 1 kg</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="subGrind">Gilingan</label>
+              <select id="subGrind" name="grind">
+                <option value="Biji Utuh">Biji Utuh</option>
+                <option value="Sedang (V60 / Pour Over)">Sedang (V60)</option>
+                <option value="Halus (Espresso)">Halus (Espresso)</option>
+                <option value="Kasar (French Press)">Kasar (French Press)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="subSubmitBtn">Aktifkan Permintaan Demo</button>
+          <p class="form-feedback" id="subFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Lokasi & Kedai -->
+    <section class="section" id="lokasi">
+      <div class="container">
+        <figure class="cafe-banner">
+          <img src="assets/bar.jpg" alt="Interior bar kopi minimalis Karsa Roastery dengan meja kayu oak dan cahaya pagi" width="1600" height="900" />
+        </figure>
+
+        <div class="locations-grid">
+          <div class="location-intro">
+            <p class="eyebrow">Ruang Seduh</p>
+            <h2>Mampir untuk cupping akhir pekan.</h2>
+            <p>Setiap Sabtu pukul 10.00 WIB kami membuka sesi cupping gratis untuk mencicipi lot panen terbaru sebelum masuk katalog.</p>
+          </div>
+
+          <div class="location-card">
+            <h3>Bandung — Ruang Sangrai</h3>
+            <p>Jl. Citarum No. 18, Cihapit<br />Bandung Wetan, Jawa Barat 40115</p>
+            <p class="mono location-hours">Sen–Min · 07.30 – 21.00 WIB</p>
+          </div>
+
+          <div class="location-card">
+            <h3>Jakarta — Bar Cipete</h3>
+            <p>Jl. Cipete Raya No. 42, Cilandak<br />Jakarta Selatan, DKI Jakarta 12410</p>
+            <p class="mono location-hours">Sel–Min · 08.00 – 20.00 WIB</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-name footer-brand">Karsa Roastery</div>
+        <p class="footer-note">Situs demonstrasi end-to-end dibangun menggunakan HTML, Vanilla CSS, dan JavaScript tanpa backend eksternal.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#katalog">Katalog</a>
+        <a href="#seduh">Timer Seduh</a>
+        <a href="#cerita">Cerita Kebun</a>
+        <a href="#langganan">Langganan</a>
+      </div>
+      <div class="footer-meta mono">© 2026 Karsa Roastery</div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Tas Belanja -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Tas belanja" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Tas Belanja</h2>
+      <button class="icon-close" id="cartCloseBtn" type="button" aria-label="Tutup tas belanja">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="shipping-meter" id="shippingMeter">
+      <p id="shippingText">Tambahkan <strong>Rp250.000</strong> lagi untuk gratis ongkir.</p>
+      <div class="shipping-track">
+        <div class="shipping-fill" id="shippingFill"></div>
+      </div>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <!-- Diisi oleh app.js -->
+    </div>
+
+    <div class="drawer-foot">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <strong class="mono" id="cartSubtotal">Rp0</strong>
+      </div>
+      <button class="btn btn-primary btn-full" type="button" id="checkoutBtn">Buat Pesanan Demo</button>
+      <p class="checkout-note" id="checkoutFeedback" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <!-- Toast notifikasi -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
